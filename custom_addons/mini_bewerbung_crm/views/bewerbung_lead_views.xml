@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Aktion zum Öffnen der Bewerbungs-Leads -->
+    <record id="action_bewerbung_lead" model="ir.actions.act_window">
+        <field name="name">Bewerbungen / Leads</field>
+        <field name="res_model">bewerbung.lead</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Hauptmenü für das Modul -->
+    <menuitem
+        id="menu_bewerbung_crm_root"
+        name="Mini Bewerbung CRM"
+        sequence="10"
+    />
+
+    <!-- Untermenü für Bewerbungen -->
+    <menuitem
+        id="menu_bewerbung_leads"
+        name="Bewerbungen / Leads"
+        parent="menu_bewerbung_crm_root"
+        action="action_bewerbung_lead"
+        sequence="10"
+    />
+
+    <!-- Listenansicht -->
+    <record id="view_bewerbung_lead_list" model="ir.ui.view">
+        <field name="name">bewerbung.lead.list</field>
+        <field name="model">bewerbung.lead</field>
+        <field name="arch" type="xml">
+            <list string="Bewerbungen / Leads">
+                <field name="name"/>
+                <field name="company"/>
+                <field name="position"/>
+                <field name="email"/>
+                <field name="status"/>
+                <field name="application_date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Formularansicht -->
+    <record id="view_bewerbung_lead_form" model="ir.ui.view">
+        <field name="name">bewerbung.lead.form</field>
+        <field name="model">bewerbung.lead</field>
+        <field name="arch" type="xml">
+            <form string="Bewerbung / Lead">
+<header>
+    <button name="action_set_in_progress"
+            string="In Bearbeitung"
+            type="object"
+            class="btn-primary"/>
+
+    <button name="action_set_interview"
+            string="Interview"
+            type="object"
+            class="btn-primary"/>
+
+    <button name="action_set_offer"
+            string="Angebot"
+            type="object"
+            class="btn-primary"/>
+
+    <button name="action_set_accepted"
+            string="Angenommen"
+            type="object"
+            class="btn-primary"/>
+
+    <button name="action_set_rejected"
+            string="Abgelehnt"
+            type="object"
+            class="btn-secondary"/>
+
+    <field name="status" widget="statusbar"
+           statusbar_visible="new,in_progress,interview,offer,accepted,rejected"/>
+</header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                        </group>
+                        <group>
+                            <field name="company"/>
+                            <field name="position"/>
+                            <field name="application_date"/>
+                            <field name="status"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,4 @@
+name,email,phone,company,position,status,notes
+Laura Schmidt,laura.schmidt@example.com,+49 111 222333,Digital ERP GmbH,Odoo Consultant,new,CSV Demo Datensatz fuer Migration
+Tim Becker,tim.becker@example.com,+49 444 555666,CRM Factory AG,ERP Developer,interview,Beispiel fuer Interview Status
+Sara Klein,sara.klein@example.com,+49 777 888999,Software Haus GmbH,Junior Odoo Developer,in_progress,Import Beispiel fuer Portfolio

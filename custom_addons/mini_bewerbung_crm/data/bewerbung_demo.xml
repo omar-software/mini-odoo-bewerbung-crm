@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Beispiel-Daten für Demo und Portfolio -->
+    <record id="demo_bewerbung_1" model="bewerbung.lead">
+        <field name="name">Max Mustermann</field>
+        <field name="email">max@example.com</field>
+        <field name="phone">+49 123 456789</field>
+        <field name="company">Demo GmbH</field>
+        <field name="position">Odoo Entwickler</field>
+        <field name="status">new</field>
+        <field name="notes">Erster Demo-Lead für das Portfolio-Projekt.</field>
+    </record>
+
+    <record id="demo_bewerbung_2" model="bewerbung.lead">
+        <field name="name">Anna Beispiel</field>
+        <field name="email">anna@example.com</field>
+        <field name="phone">+49 987 654321</field>
+        <field name="company">ERP Solutions AG</field>
+        <field name="position">ERP Consultant</field>
+        <field name="status">interview</field>
+        <field name="notes">Demo-Datensatz für den Interview-Status.</field>
+    </record>
+
+</odoo>
